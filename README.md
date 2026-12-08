@@ -2,7 +2,7 @@
 
 An English-language website for the Brooklyn import and export company.
 
-Live website: https://saiko-global.github.io/
+Live website: https://saiko-global.com/ (Hostinger, deployed from this repository). Mirror: https://saiko-global.github.io/
 
 ## Development
 
