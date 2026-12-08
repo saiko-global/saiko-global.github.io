@@ -1,0 +1,9 @@
+.hero-line.flip-word{position:relative;display:block;height:1.08em;line-height:1.08;perspective:900px;isolation:isolate}
+.flip-word .flip-static{display:block;white-space:nowrap}
+.flip-face{position:absolute;inset:0;display:block;white-space:nowrap;line-height:inherit;transform-origin:50% 50%;backface-visibility:hidden;pointer-events:none;background:var(--ink)}
+.flip-upper{clip-path:inset(0 0 50% 0)}
+.flip-lower{clip-path:inset(50% 0 0 0)}
+.flip-next-upper{z-index:1}.flip-current-lower{z-index:2}.flip-current-upper{z-index:3}.flip-next-lower{z-index:4;transform:rotateX(90deg)}
+.flip-word.is-flipping .flip-static{visibility:hidden}
+.flip-word.is-flipping::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#141c1845;z-index:5;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.flip-face{display:none}.flip-word .flip-static{visibility:visible!important}}

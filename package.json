@@ -1,0 +1,12 @@
+{
+  "name": "saiko-global",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIKO GLOBAL LLC — import and export",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "check": "node --check app.js && node --check globe.js && node --check markets.js && node --check catalog.js && node --check flip-type.js"
+  }
+}

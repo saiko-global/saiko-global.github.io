@@ -1,0 +1,126 @@
+/* Keep the content; use the width before adding another screen of scrolling. */
+.about{padding:76px 0 54px}
+.expertise{padding:24px 0 66px}
+.section-heading{margin-bottom:32px;gap:32px}
+.expertise-grid{gap:28px;grid-template-columns:1fr 1fr}
+.service-export{padding-top:0}
+.service-image,.service-export .service-image{height:300px}
+.service-body p{max-width:55ch;line-height:1.75}
+.trade-services{padding-bottom:64px}
+.trade-services>.wrap{padding-top:52px}
+.support-list{margin-top:30px;column-gap:48px}
+.support-list article{padding:24px 0 26px}
+.support-list p{line-height:1.75;margin-top:12px}
+.support-list .text-link{margin-top:18px}
+.product-groups,.trade-context{padding:68px 0}
+.catalog-layout{margin-top:30px;gap:28px}
+.context-grid{gap:48px}
+.context-grid>div:first-child>p{line-height:1.75;margin-top:20px}
+.region-list span{padding:14px 0}
+.brief-points{margin-top:22px}
+
+/* A short overview above all five stages removes the empty side column. */
+.approach{padding:64px 0}
+.approach-grid{display:block}
+.approach-intro{display:grid;grid-template-columns:1.1fr 1fr;column-gap:64px;row-gap:20px;align-items:center;margin-bottom:38px}
+.approach-intro h2{grid-column:1;grid-row:1;font-size:clamp(2.4rem,3.6vw,3.4rem);line-height:1.12}
+.approach-intro>p{grid-column:2;grid-row:1;margin:0;max-width:480px;line-height:1.75}
+.approach-intro>.button{grid-column:2;grid-row:2;justify-self:start;margin:0}
+.approach-intro>.connection-art{grid-column:1;grid-row:2;margin:0;width:100%;max-width:380px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin:0}
+.steps .step,.steps .step:first-child{display:block;padding:20px 0 0;border-top:1px solid var(--line)}
+.steps .step-number{display:block;padding:0;margin-bottom:14px}
+.steps .step h3{font-size:20px;line-height:1.3;min-height:0}
+.steps .step p{font-size:1rem;line-height:1.7;margin-top:10px;max-width:none}
+
+/* FAQs get the same full-width treatment instead of a tall empty title column. */
+.faq{padding:44px 0}
+.faq-grid{display:block}
+.faq h2{font-size:clamp(2rem,2.8vw,2.6rem);line-height:1.15}
+.faq-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:24px;align-items:start}
+.faq-list summary{padding:15px 0;font-size:15px;min-height:52px}
+.faq-list details:last-child{border-bottom:0}
+.faq-list details p{padding-bottom:18px;line-height:1.75}
+
+/* The contact header and form each use a complete row. */
+.contact{padding:64px 0}
+.contact-grid{display:block}
+.contact-copy{display:grid;grid-template-columns:1.1fr 1fr;column-gap:64px;row-gap:0;align-items:start}
+.contact-copy h2{grid-column:1;grid-row:1 / 3;font-size:clamp(3.2rem,4.7vw,4.4rem)}
+.contact-copy>p{grid-column:1;grid-row:3;margin-top:18px;line-height:1.75}
+.contact-phone{grid-column:2;grid-row:1;margin:0;justify-self:start}
+.contact address{grid-column:2;grid-row:2;margin-top:16px;gap:6px}
+.contact-copy>.map-link{grid-column:2;grid-row:3;justify-self:start;margin-top:14px}
+.inquiry-form{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:30px;padding-top:28px;border-top:1px solid #91ae59}
+.inquiry-form h3{grid-column:1 / -1;margin-bottom:26px}
+.inquiry-form>.form-row{grid-column:1 / -1;gap:36px}
+.inquiry-form>label:has(textarea){grid-column:1 / -1}
+.inquiry-form label{margin-bottom:18px}
+.inquiry-form label>span:first-child{margin-bottom:8px}
+.form-submit{grid-column:2;grid-row:6}
+.form-note{grid-column:1;grid-row:6;align-self:center;margin:0;max-width:52ch}
+.form-status{grid-column:1 / -1}
+
+@media(min-width:901px) and (max-width:1199px){
+  .steps{grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 30px}
+  .steps .step{grid-column:span 2}
+  .steps .step:nth-last-child(-n+2){grid-column:span 3}
+  .steps .step h3{min-height:0}
+}
+@media(max-width:1199px){
+  .catalog-layout{grid-template-columns:1fr;gap:22px}
+  .catalog-tabs{flex-direction:row;overflow-x:auto;max-width:100%;padding-bottom:8px}
+  .catalog-tabs button{white-space:nowrap;flex-shrink:0;min-height:52px;padding:14px 17px;border-top:1px solid #bfc9b4}
+  .catalog-tabs .icon{display:none}
+  .catalog-panel{grid-template-columns:1fr 1fr;min-height:440px}
+  .catalog-photo{height:auto;min-height:0;align-self:stretch}
+  .approach-intro,.contact-copy{column-gap:36px}
+}
+@media(min-width:701px) and (max-width:900px){
+  .steps{grid-template-columns:1fr 1fr;gap:24px 30px}
+  .steps .step:last-child{grid-column:1 / -1}
+  .steps .step h3{min-height:0}
+  .approach-intro h2{font-size:2.4rem}
+  .approach-intro{column-gap:32px}
+  .contact-copy{grid-template-columns:1.1fr 1fr;column-gap:32px}
+}
+@media(max-width:700px){
+  .about{padding:48px 0 40px}
+  .expertise{padding:12px 0 46px}
+  .section-heading{gap:18px;margin-bottom:25px}
+  .expertise-grid{grid-template-columns:1fr;gap:32px}
+  .service-image,.service-export .service-image{height:250px}
+  .trade-services{padding-bottom:42px}
+  .trade-services>.wrap{padding-top:40px}
+  .support-list{margin-top:24px}
+  .support-list article{padding:22px 0}
+  .product-groups,.trade-context,.approach,.faq,.contact{padding:48px 0}
+  .catalog-panel{grid-template-columns:1fr;min-height:0}
+  .catalog-photo{height:245px}
+  .catalog-copy{padding:24px 22px}
+  .context-grid{gap:28px}
+  .approach-intro{display:block;margin-bottom:28px}
+  .approach-intro h2{font-size:2.25rem}
+  .approach-intro>p{margin-top:18px}
+  .approach-intro>.button{margin-top:20px}
+  .approach-intro>.connection-art{margin-top:22px;max-width:340px}
+  .steps{display:block}
+  .steps .step,.steps .step:first-child{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:20px 0}
+  .steps .step:last-child{padding-bottom:0}
+  .steps .step-number{padding-top:4px;margin:0}
+  .steps .step h3{font-size:20px;min-height:0}
+  .steps .step p{line-height:1.65}
+  .faq{padding:40px 0}
+  .faq-list{grid-template-columns:1fr;margin-top:20px}
+  .faq-list summary{padding:15px 0}
+  .contact-copy{display:block}
+  .contact-copy h2{font-size:3.3rem}
+  .contact-copy>p{margin-top:20px}
+  .contact-phone{margin-top:23px}
+  .contact address{margin-top:18px}
+  .contact-copy>.map-link{margin-top:12px}
+  .inquiry-form{display:block;margin-top:27px;padding-top:26px}
+  .inquiry-form>.form-row{gap:16px}
+  .form-note{margin-top:12px}
+}
+@media(max-width:360px){.inquiry-form>.form-row{gap:0}}

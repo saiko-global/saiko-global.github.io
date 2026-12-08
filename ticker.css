@@ -1,0 +1,5 @@
+/* Two equal, viewport-filling halves keep the ribbon continuous at every phase. */
+.trade-strip-track{gap:0;animation-duration:64s;flex:none}
+.trade-strip-group{display:flex;align-items:center;justify-content:space-around;flex:none;gap:48px;min-width:100vw;padding:0 24px;box-sizing:border-box}
+.trade-strip-group svg{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){.trade-strip-track{animation:none;transform:none}}

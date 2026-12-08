@@ -1,0 +1,18 @@
+.hero .globe-stage{animation:none}
+#globe{pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#globe.dragging{cursor:grabbing}
+#globe:focus-visible{outline:2px solid #c9f56380;outline-offset:-28px}
+@supports selector(:has(*)){#globe:focus-visible{outline:none}.globe-stage:has(#globe:focus-visible) .globe-caption{outline:2px solid var(--lime);outline-offset:7px;border-radius:3px}}
+.globe-stage .globe-label{top:0;left:0;opacity:0;pointer-events:none;transition:opacity 160ms ease;will-change:transform;border-color:#a9c99a40;background:#141c18e8;max-width:160px}
+.globe-controls{display:flex;align-items:center;gap:3px;flex-shrink:0;pointer-events:auto}
+.globe-controls button{width:44px;height:44px;border:1px solid #66745366;border-radius:50%;background:transparent;display:grid;place-items:center;color:#bacbb0;transition:background 160ms ease,color 160ms ease}
+.globe-controls button:active{background:#344038}
+.globe-reset .icon{width:16px;height:16px}
+.globe-caption{left:13%;right:5%;gap:12px}
+.globe-caption>span{max-width:240px;font-size:10px;line-height:1.7}
+.globe-fallback::before{content:'';position:absolute;left:12%;top:5%;width:84%;aspect-ratio:1;border-radius:50%;background:#173346 url('./assets/earth-day.jpg') 32% center/auto 100%;box-shadow:inset -45px -12px 65px #051018dc,inset 5px 5px 30px #adceed20}
+.globe-fallback canvas{visibility:hidden}
+.globe-fallback .globe-label,.globe-fallback .globe-caption{display:none}
+@media(hover:hover) and (pointer:fine){.globe-controls button:hover{color:var(--ink);background:var(--lime)}}
+@media(max-width:700px){.globe-caption{left:9%;right:7%;bottom:0}.globe-caption>span{font-size:10px;max-width:185px}.globe-stage .globe-label{font-size:10px;padding:9px 12px 9px 25px;max-width:140px}.globe-stage .globe-label-small{font-size:9px}.globe-stage .location-pin{top:14px;left:11px}.globe-controls{gap:5px}}
+@media(prefers-reduced-motion:reduce){.globe-stage .globe-label{transition:none}}
