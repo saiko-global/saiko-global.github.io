@@ -5,6 +5,11 @@ const productLinks = [...catalogNav.querySelectorAll('[data-product]')];
 const productPanels = productLinks.map(link => document.getElementById('product-' + link.dataset.product));
 const catalogPhone = matchMedia('(max-width:700px)');
 const catalogHorizontal = matchMedia('(max-width:1199px)');
+// Phones show the groups as a swipeable row of cards instead of a long vertical list.
+const catalogRow = document.querySelector('.catalog-panels');
+const catalogReduced = matchMedia('(prefers-reduced-motion: reduce)');
+const catalogCount = document.querySelector('.catalog-count');
+function panelLeft(index) { return productPanels[index].offsetLeft - productPanels[0].offsetLeft; }
 let catalogIndex = -1;
 let catalogPinned = false;
 let catalogStep = 0;
@@ -44,6 +49,7 @@ function selectCategory(index) {
     panel.querySelector('img').loading = 'eager';
   }
   revealCategory(index);
+  if (catalogCount) catalogCount.textContent = (index + 1) + ' / ' + productPanels.length;
   if (focusWasInside) productPanels[index].focus({ preventScroll: true });
 }
 
@@ -57,7 +63,13 @@ function syncCatalogScroll() {
   const rect = catalogTrack.getBoundingClientRect();
   catalogInside = rect.top <= catalogStickyTop + 1 && rect.bottom > catalogStickyTop;
   let index = 0;
-  if (catalogPinned) {
+  if (catalogPhone.matches) {
+    let best = Infinity;
+    productPanels.forEach((panel, i) => {
+      const gap = Math.abs(panelLeft(i) - catalogRow.scrollLeft);
+      if (gap < best) { best = gap; index = i; }
+    });
+  } else if (catalogPinned) {
     const distance = window.scrollY - catalogStart;
     index = Math.max(0, Math.min(productPanels.length - 1, Math.round(distance / catalogStep)));
   } else {
@@ -100,7 +112,9 @@ function measureCatalog() {
     catalogTrack.classList.add('is-pinned');
   }
   catalogStart = catalogTrack.getBoundingClientRect().top + window.scrollY - catalogStickyTop;
-  if (wasInside) {
+  if (catalogPhone.matches) {
+    catalogRow.scrollTo({ left: panelLeft(previousIndex), behavior: 'instant' });
+  } else if (wasInside) {
     const top = catalogPinned
       ? catalogStart + previousIndex * catalogStep
       : productPanels[previousIndex].getBoundingClientRect().top + window.scrollY - (catalogHorizontal.matches ? navHeight + 20 : catalogTop);
@@ -116,6 +130,16 @@ function goToCategory(index, focus = false) {
     measureCatalog();
   }
   const panel = productPanels[index];
+  if (catalogPhone.matches) {
+    const rowTop = catalogRow.getBoundingClientRect().top;
+    if (rowTop < catalogNav.offsetHeight || rowTop > window.innerHeight * .6) {
+      window.scrollTo({ top: catalogTrack.getBoundingClientRect().top + window.scrollY - 8, behavior: 'instant' });
+    }
+    catalogRow.scrollTo({ left: panelLeft(index), behavior: catalogReduced.matches ? 'instant' : 'smooth' });
+    selectCategory(index);
+    if (focus) productLinks[index].focus({ preventScroll: true });
+    return;
+  }
   const top = catalogPinned
     ? catalogStart + index * catalogStep
     : panel.getBoundingClientRect().top + window.scrollY - (catalogHorizontal.matches ? catalogNav.offsetHeight + 20 : catalogTop);
@@ -154,6 +178,7 @@ measureCatalog();
 document.fonts.ready.then(() => { measureCatalog(); followCategoryHash(); });
 window.addEventListener('hashchange', followCategoryHash);
 window.addEventListener('scroll', requestCatalogScroll, { passive: true });
+catalogRow.addEventListener('scroll', requestCatalogScroll, { passive: true });
 window.addEventListener('resize', () => {
   if (catalogResizeFrame === undefined) catalogResizeFrame = requestAnimationFrame(measureCatalog);
 });

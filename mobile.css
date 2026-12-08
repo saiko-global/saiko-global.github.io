@@ -1,0 +1,45 @@
+/* Phone refinements. Loaded last; desktop and tablet layouts are unchanged. */
+.hint-swipe,.catalog-count{display:none}
+.quick-contact{display:none}
+
+@media(max-width:700px){
+  /* Product groups: a swipeable row of cards instead of eight full-height sections. */
+  .catalog-hint .hint-scroll{display:none}
+  .catalog-hint .hint-swipe{display:inline}
+  .catalog-hint>.icon{transform:rotate(-90deg)}
+  .catalog-count{display:inline;margin-left:auto;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+  .catalog-panels{display:flex;gap:12px;align-items:stretch;margin:12px -20px 0;padding:0 20px 6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+  .catalog-panels::-webkit-scrollbar{display:none}
+  .catalog-panel{flex:0 0 86%;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
+  .catalog-photo{position:relative;height:auto;flex-shrink:0}
+  .catalog-photo img{aspect-ratio:16/10;height:auto;object-fit:cover}
+  .catalog-photo-open{position:absolute;right:10px;bottom:10px;min-height:36px;padding:6px 10px;border-radius:4px;background:rgba(245,246,240,.92)}
+  .catalog-copy{padding:22px 20px 24px}
+  .catalog-copy h3{font-size:24px;margin-bottom:14px}
+  .catalog-copy>p{font-size:15px;line-height:1.7}
+  .catalog-copy ul{margin:16px 0}
+
+  /* Comfortable touch targets (44px). */
+  .text-link{min-height:44px;padding-top:9px}
+  .scroll-link{min-height:44px}
+  .market-country-list a{padding:10px 0;font-size:14px}
+
+  /* Nothing smaller than 11px. */
+  .hero-topline,.hero-bottom,.globe-label,.route-filter-label,.globe-caption{font-size:11px}
+  .globe-label-small{font-size:10px}
+
+  /* Quick contact: call or WhatsApp from anywhere between the hero and the contact section. */
+  .quick-contact{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s linear 200ms}
+  .quick-contact.is-visible{opacity:1;visibility:visible;transform:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s}
+  .quick-contact a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:52px;height:52px;border-radius:26px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(10,16,12,.28)}
+  .quick-contact a:active{transform:scale(.96)}
+  .qc-call{background:var(--ink);color:var(--lime);border:1px solid #3a463e}
+  .qc-wa{padding:0 20px 0 16px;background:var(--lime);color:var(--ink)}
+  .quick-contact .icon{width:21px;height:21px}
+}
+@media(max-width:420px){
+  .contact .form-row{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){
+  .quick-contact,.quick-contact.is-visible{transition:none;transform:none}
+}

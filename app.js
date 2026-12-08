@@ -126,3 +126,25 @@ async function initGlobe(){
   }
 }
 initGlobe();
+
+// Phone quick-contact buttons appear after the hero and step aside for the contact section and footer.
+{
+  const quick = document.querySelector('.quick-contact');
+  const zones = [document.querySelector('.hero'), document.querySelector('#contact'), document.querySelector('.footer')].filter(Boolean);
+  if (quick && zones.length && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const update = () => {
+      const show = visible.size === 0;
+      quick.classList.toggle('is-visible', show);
+      quick.inert = !show;
+    };
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target));
+      update();
+    });
+    // Start hidden until the first observation arrives.
+    visible.add(zones[0]);
+    update();
+    zones.forEach(zone => observer.observe(zone));
+  }
+}
