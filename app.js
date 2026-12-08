@@ -27,7 +27,39 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.co
 document.addEventListener('click',e=>{if(!header.contains(e.target)&&header.classList.contains('menu-open'))setMenu(false);});
 matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});
 
-document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{document.querySelector('[name=interest]').value=link.dataset.service;}));
+// One short double beat per mouse entry. Rapid exits settle from the current scale.
+const headerHover = matchMedia('(hover:hover) and (pointer:fine)');
+const headerPulses = new Map();
+const headerPulseEase = getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim();
+function stopHeaderPulses(){
+  headerPulses.forEach(animation=>animation.cancel());
+  headerPulses.clear();
+}
+function animateHeaderMark(mark,frames,duration){
+  const transform=getComputedStyle(mark).transform;
+  headerPulses.get(mark)?.cancel();
+  const animation=mark.animate([{transform},...frames],{duration,easing:headerPulseEase});
+  headerPulses.set(mark,animation);
+  animation.onfinish=()=>{if(headerPulses.get(mark)===animation)headerPulses.delete(mark);};
+}
+document.querySelectorAll('.desktop-nav a').forEach(link=>{
+  const mark=link.querySelector('.nav-section-pulse');
+  link.addEventListener('pointerenter',event=>{
+    if(!headerHover.matches||!['mouse','pen'].includes(event.pointerType)||reducedMotion.matches||paused||link.matches(':focus-visible'))return;
+    animateHeaderMark(mark,[{transform:'scale(1.12)',offset:.22},{transform:'scale(1)',offset:.44},{transform:'scale(1.065)',offset:.68},{transform:'scale(1)'}],280);
+  });
+  link.addEventListener('pointerleave',()=>{
+    if(!headerPulses.has(mark))return;
+    if(paused||reducedMotion.matches){stopHeaderPulses();return;}
+    animateHeaderMark(mark,[{transform:'scale(1)'}],125);
+  });
+  link.addEventListener('keydown',stopHeaderPulses);
+});
+reducedMotion.addEventListener('change',event=>{if(event.matches)stopHeaderPulses();});
+headerHover.addEventListener('change',stopHeaderPulses);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHeaderPulses();});
+
+document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{const select=document.querySelector('[name=interest]');select.value=link.dataset.service;select.dispatchEvent(new Event('change',{bubbles:true}));}));
 
 document.querySelectorAll('[data-route-view]').forEach(link=>link.addEventListener('click',()=>{
   const filter=document.querySelector('#route-filter');
@@ -84,6 +116,7 @@ async function initGlobe(){
       motionButton.setAttribute('aria-pressed',String(paused));
       motionButton.setAttribute('aria-label',t(paused?'play':'pause'));
       document.body.classList.toggle('motion-paused',paused);
+      if(paused)stopHeaderPulses();
     }});
   } catch(error) {
     canvas.closest('.globe-stage').classList.add('globe-fallback');

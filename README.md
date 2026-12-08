@@ -16,7 +16,7 @@ GitHub Pages serves the root of the `main` branch. Relative asset paths support 
 
 - Photographic WebGL globe with mouse, touch and keyboard controls.
 - Connections to 92 confirmed markets, with region and individual-market filters.
-- Accessible product tabs, native FAQ disclosures and responsive navigation.
+- Eight product groups with scroll-linked category navigation, native FAQ disclosures and responsive navigation.
 - Animated headline, continuous brand ribbon and ECG connection motif.
 - Pause controls and reduced-motion support.
 - Inquiry form prepares a WhatsApp draft. The visitor reviews and sends it; the website does not send or store form data.

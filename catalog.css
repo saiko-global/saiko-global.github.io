@@ -1,0 +1,51 @@
+/* The same catalogue follows native page scroll, with no trapped wheel or touch input. */
+.catalog-hint{display:flex;align-items:center;gap:10px;margin-top:20px;color:#586452;font-size:.8125rem;line-height:1.6}
+.catalog-hint>.icon{width:16px;height:16px}
+.catalog-scroll{margin-top:20px}
+.catalog-layout{margin-top:0}
+.catalog-tabs{position:sticky;top:24px;align-self:start;min-width:0;scrollbar-width:thin;scrollbar-color:#6b805f #e8ece3}
+.catalog-tabs a{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.catalog-tabs a:active{background:#d7e0cd}
+.catalog-tabs a[aria-current=true]:active{background:var(--ink)}
+.catalog-tabs a>.icon{flex-shrink:0}
+.catalog-panels{display:grid;gap:24px;min-width:0}
+.catalog-panel{scroll-margin-top:100px}
+.catalog-panel:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.catalog-photo{display:block;align-self:center;min-height:0;height:auto;background:#e8ece3}
+.catalog-photo img{display:block;position:static;inset:auto;width:100%;height:auto;min-height:0;object-fit:contain}
+.catalog-photo:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.catalog-photo-open{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:44px;padding:10px 14px;color:var(--ink);font-size:.75rem;font-weight:650;line-height:1.6}
+.catalog-photo-open>.icon{width:16px;height:16px}
+@media(hover:hover) and (pointer:fine){.catalog-photo:hover .catalog-photo-open{background:#d7e0cd}}
+.catalog-copy .catalog-inquiry{min-height:44px}
+.catalog-scroll.is-pinned{height:var(--catalog-height)}
+.is-pinned .catalog-layout{position:sticky;top:var(--catalog-top,24px)}
+.is-pinned .catalog-tabs{position:static}
+.is-pinned .catalog-panels{display:block;height:var(--catalog-panel-height)}
+.is-pinned .catalog-panel{height:100%;min-height:0}
+.is-pinned .catalog-panel:not(.is-current){display:none}
+@media(min-width:1200px){
+  .is-pinned .catalog-tabs{height:var(--catalog-panel-height)}
+  .is-pinned .catalog-tabs a{flex:1}
+}
+@media(max-width:1199px){
+  .catalog-layout{display:block}
+  .catalog-tabs{top:0;z-index:3;padding:8px 0 10px;background:#e8ece3;scroll-padding-inline:16px}
+  .catalog-panels{margin-top:12px}
+  .catalog-panel{scroll-margin-top:92px}
+}
+@media(max-width:900px){.catalog-panel{grid-template-columns:1fr}}
+/* Side-by-side cards: the photo fills its column, so no empty bands appear above or below it. */
+@media(min-width:901px){
+  .catalog-photo{align-self:stretch;display:flex;flex-direction:column}
+  .catalog-photo img{flex:1 1 0;height:0;min-height:260px;object-fit:cover}
+  .catalog-photo-open{flex-shrink:0}
+}
+@media(max-width:700px){
+  .catalog-scroll{margin-top:16px}
+  .catalog-tabs{padding-top:max(8px,env(safe-area-inset-top,0px))}
+  .catalog-tabs a{font-size:.8125rem}
+  .catalog-panels{gap:24px}
+  .catalog-copy{padding:24px 22px}
+  .catalog-copy h3{font-size:27px}
+}
