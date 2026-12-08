@@ -2,7 +2,7 @@
 
 An English-language website for the Brooklyn import and export company.
 
-Live website: https://malik-alaska2.github.io/saiko-global/
+Live website: https://saiko-global.github.io/
 
 ## Development
 
