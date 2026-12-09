@@ -25,7 +25,7 @@ menuButton.addEventListener('click',()=>setMenu(!header.classList.contains('menu
 mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('menu-open'))setMenu(false,true);});
 document.addEventListener('click',e=>{if(!header.contains(e.target)&&header.classList.contains('menu-open'))setMenu(false);});
-matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});
+matchMedia('(min-width:851px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});
 
 // One short double beat per mouse entry. Rapid exits settle from the current scale.
 const headerHover = matchMedia('(hover:hover) and (pointer:fine)');
@@ -44,6 +44,7 @@ function animateHeaderMark(mark,frames,duration){
 }
 document.querySelectorAll('.desktop-nav a').forEach(link=>{
   const mark=link.querySelector('.nav-section-pulse');
+  if(!mark)return;
   link.addEventListener('pointerenter',event=>{
     if(!headerHover.matches||!['mouse','pen'].includes(event.pointerType)||reducedMotion.matches||paused||link.matches(':focus-visible'))return;
     animateHeaderMark(mark,[{transform:'scale(1.12)',offset:.22},{transform:'scale(1)',offset:.44},{transform:'scale(1.065)',offset:.68},{transform:'scale(1)'}],280);
@@ -59,14 +60,15 @@ reducedMotion.addEventListener('change',event=>{if(event.matches)stopHeaderPulse
 headerHover.addEventListener('change',stopHeaderPulses);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHeaderPulses();});
 
-document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{const select=document.querySelector('[name=interest]');select.value=link.dataset.service;select.dispatchEvent(new Event('change',{bubbles:true}));}));
+document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{const select=document.querySelector('[name=interest]');if(!select)return;select.value=link.dataset.service;select.dispatchEvent(new Event('change',{bubbles:true}));}));
 
 document.querySelectorAll('[data-route-view]').forEach(link=>link.addEventListener('click',()=>{
   const filter=document.querySelector('#route-filter');
+  if(!filter)return;
   filter.value=link.dataset.routeView;
   filter.dispatchEvent(new Event('change'));
 }));
-document.querySelector('#inquiry-form').addEventListener('submit',e=>{
+document.querySelector('#inquiry-form')?.addEventListener('submit',e=>{
   e.preventDefault();
   const form=e.currentTarget;
   if(!form.reportValidity())return;
@@ -106,18 +108,30 @@ if(heartbeat&&'IntersectionObserver' in window){
   document.addEventListener('visibilitychange',syncHeartbeat);
 }
 
+function applyMotionState(next){
+  paused=next;
+  motionButton?.setAttribute('aria-pressed',String(paused));
+  motionButton?.setAttribute('aria-label',t(paused?'play':'pause'));
+  const label=motionButton?.querySelector('[data-motion-label]');
+  if(label)label.textContent=t(paused?'play':'pause');
+  document.body.classList.toggle('motion-paused',paused);
+  if(paused)stopHeaderPulses();
+}
+
+// Interior pages can pause their animation without loading the Earth renderer.
+if(motionButton&&!document.querySelector('#globe')){
+  applyMotionState(paused);
+  motionButton.addEventListener('click',()=>applyMotionState(!paused));
+  reducedMotion.addEventListener('change',event=>{if(event.matches)applyMotionState(true);});
+}
+
 // GPU-rendered Earth with pointer and keyboard controls.
 async function initGlobe(){
   const canvas=document.querySelector('#globe');
+  if(!canvas)return;
   try {
     const {createGlobe}=await import('./globe.js');
-    await createGlobe({canvas,initialPaused:paused,reducedMotion,onPauseChange(next){
-      paused=next;
-      motionButton.setAttribute('aria-pressed',String(paused));
-      motionButton.setAttribute('aria-label',t(paused?'play':'pause'));
-      document.body.classList.toggle('motion-paused',paused);
-      if(paused)stopHeaderPulses();
-    }});
+    await createGlobe({canvas,initialPaused:paused,reducedMotion,onPauseChange:applyMotionState});
   } catch(error) {
     canvas.closest('.globe-stage').classList.add('globe-fallback');
     document.querySelector('#globe-reset').hidden=true;

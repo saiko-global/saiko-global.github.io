@@ -1,5 +1,9 @@
 # Asset credits
 
+- Brooklyn Bridge and Manhattan skyline: https://unsplash.com/photos/IOBc_JqQOqc; https://images.unsplash.com/photo-1643685646291-c5b60b090357. Self-hosted as `assets/new-york.jpg`.
+- Warehouse, Ruchindra Gunasekara: https://unsplash.com/photos/GK8x_XCcDZg; https://images.unsplash.com/photo-1553413077-190dd305871c. Self-hosted as `assets/warehouse.jpg`.
+- Container ship: https://images.unsplash.com/photo-1585713181935-d5f622cc2415. Self-hosted as `assets/ocean-trade.jpg`.
+
 - Manrope: Google Fonts, SIL Open Font License; https://github.com/sharanda/manrope.
 - Container yard photo: https://images.unsplash.com/photo-1494412519320-aa613dfb7738.
 - Container port photo: https://images.unsplash.com/photo-1578575437130-527eed3abbec.
