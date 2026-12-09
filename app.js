@@ -42,7 +42,7 @@ function animateHeaderMark(mark,frames,duration){
   headerPulses.set(mark,animation);
   animation.onfinish=()=>{if(headerPulses.get(mark)===animation)headerPulses.delete(mark);};
 }
-document.querySelectorAll('.desktop-nav a').forEach(link=>{
+document.querySelectorAll('.desktop-nav a,.footer-nav a').forEach(link=>{
   const mark=link.querySelector('.nav-section-pulse');
   if(!mark)return;
   link.addEventListener('pointerenter',event=>{

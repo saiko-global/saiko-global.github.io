@@ -12,22 +12,22 @@
 @media(prefers-reduced-motion:reduce){.ecg-tail,.ecg-head{display:none;animation:none}.connection-art>.connection-logo{animation:none;transform:none}.ecg-base{opacity:.65}}
 
 /* Navigation echoes the connection diagram without moving the labels or their targets. */
-.desktop-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px}
+:is(.desktop-nav,.footer-nav) a{position:relative;display:inline-flex;align-items:center;min-height:44px}
 .nav-section-mark{position:absolute;left:-22px;top:50%;width:16px;height:16px;color:var(--lime);opacity:0;pointer-events:none;transform:translate(4px,-50%) scale(.95);transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}
 .nav-section-pulse{transform-box:fill-box;transform-origin:center}
 .nav-section-ecg{position:absolute;left:0;bottom:-3px;width:100%;height:10px;fill:none;stroke:var(--lime);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none;clip-path:inset(0 100% 0 0);transition:opacity 160ms var(--ease-out),clip-path 200ms var(--ease-out)}
-.desktop-nav a:focus-visible{color:var(--lime);transition:none}
-.desktop-nav a:focus-visible .nav-section-mark{opacity:1;transform:translateY(-50%);transition:none}
-.desktop-nav a:focus-visible .nav-section-ecg{opacity:1;clip-path:inset(0);transition:none}
+:is(.desktop-nav,.footer-nav) a:focus-visible{color:var(--lime);transition:none}
+:is(.desktop-nav,.footer-nav) a:focus-visible .nav-section-mark{opacity:1;transform:translateY(-50%);transition:none}
+:is(.desktop-nav,.footer-nav) a:focus-visible .nav-section-ecg{opacity:1;clip-path:inset(0);transition:none}
 @media(hover:hover) and (pointer:fine){
-  .desktop-nav a:hover .nav-section-mark{opacity:1;transform:translateY(-50%)}
-  .desktop-nav a:hover .nav-section-ecg{opacity:1;clip-path:inset(0)}
+  :is(.desktop-nav,.footer-nav) a:hover .nav-section-mark{opacity:1;transform:translateY(-50%)}
+  :is(.desktop-nav,.footer-nav) a:hover .nav-section-ecg{opacity:1;clip-path:inset(0)}
 }
 @media(max-width:1199px){.nav-section-mark{left:-18px;width:13px;height:13px}}
 @media(max-width:900px){.nav-section-mark{left:-16px;width:11px;height:11px}}
-.motion-paused .desktop-nav a,.motion-paused .nav-section-mark,.motion-paused .nav-section-ecg{transition:none}
+.motion-paused :is(.desktop-nav,.footer-nav) a,.motion-paused .nav-section-mark,.motion-paused .nav-section-ecg{transition:none}
 .motion-paused .nav-section-mark{transform:translateY(-50%)}
 @media(prefers-reduced-motion:reduce){
-  .desktop-nav a,.nav-section-mark,.nav-section-ecg{transition:none}
+  :is(.desktop-nav,.footer-nav) a,.nav-section-mark,.nav-section-ecg{transition:none}
   .nav-section-mark{transform:translateY(-50%)}
 }
