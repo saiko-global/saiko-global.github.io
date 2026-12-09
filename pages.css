@@ -1,5 +1,5 @@
 /* Shared layouts for the SAIKO GLOBAL static pages. */
-.desktop-nav{gap:23px;margin-left:0}
+.desktop-nav{gap:32px;margin-left:0}
 .desktop-nav a{position:relative;min-height:44px;display:inline-flex;align-items:center}
 .desktop-nav a[aria-current=page],.mobile-nav a[aria-current=page]{color:var(--lime)}
 .desktop-nav a[aria-current=page]::after{content:'';position:absolute;bottom:1px;left:0;right:0;height:2px;background:var(--lime)}
@@ -96,7 +96,7 @@
 .motion-settings{grid-column:1 / -1}
 .page-motion-toggle{display:inline-flex;align-items:center;gap:12px;min-height:44px;width:auto;height:auto;padding:10px 14px;border-radius:4px;color:#c5cdc6;font-size:.8125rem}
 @media(min-width:701px) and (max-width:1100px){
-  .header .brand-lockup{width:245px}.desktop-nav{gap:16px}.desktop-nav a{font-size:13px}.nav-contact{padding:12px 15px;font-size:12px}.header-inner{gap:18px}
+  .header .brand-lockup{width:245px}.desktop-nav{gap:22px}.desktop-nav a{font-size:13px}.nav-contact{padding:12px 15px;font-size:12px}.header-inner{gap:18px}
 }
 @media(max-width:1000px){
   .page-hero-grid,.split-story,.product-hero-grid{gap:36px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-grid-large{grid-template-columns:repeat(2,minmax(0,1fr))}.product-content{gap:40px}.services-page .support-list{grid-template-columns:1fr 1fr}.principles{gap:24px}.page-hero-image{height:340px}
@@ -116,3 +116,7 @@
   .globe-label,.globe-label-small,.globe-route-filter .route-filter-label{font-size:.6875rem}
 }
 @media(max-width:360px){.header .brand-lockup{width:218px}.product-grid-large{grid-template-columns:1fr}.page-hero h1,.product-hero h1{font-size:2.6rem}}
+
+/* Hovering the current page swaps its underline for the heartbeat line. */
+@media(hover:hover) and (pointer:fine){.desktop-nav a[aria-current=page]:hover::after{opacity:0}}
+.desktop-nav a[aria-current=page]:focus-visible::after{opacity:0}
